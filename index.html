@@ -262,7 +262,7 @@ const renderPanel=ev=>{if(ME!=="keem"){panel.hidden=true;return}panel.hidden=fal
  const first=visits.length?fmt(visits[visits.length-1].created_at):"Not yet";
  const last=m.length?fmt(m[0].created_at):"Not yet";
  const picked=Object.keys(theirs).sort();
- const feed=m.slice(0,12).map(e=>{const what=e.kind==="visit"?"opened the page":e.kind==="love"?"sent a little love":e.kind==="pick"?`picked ${optName(e.slot,e.choice)} (${slotName(e.slot)})`:`cleared Mina's pick for ${slotName(e.slot)}`;return `<li><span>${esc(fmt(e.created_at))}</span>${esc(what)}</li>`}).join("")||"<li>Nothing yet. Send her the link.</li>";
+ const feed=m.slice(0,12).map(e=>{const what=e.kind==="visit"?"opened the page":e.kind==="love"?"sent a little love":e.kind==="pick"?`picked ${optName(e.slot,e.choice)} (${slotName(e.slot)})`:`cleared Mina's pick for ${slotName(e.slot)}`;return `<li><span>${esc(fmt(e.created_at))}</span>${esc(what)}</li>`}).join("")||"<li>Nothing yet. Send Mina the link.</li>";
  panel.querySelector(".kv-stats").innerHTML=[["Loves sent",loves.mina],["Visits",visits.length],["First opened",first],["Last active",last]].map(([k,v])=>`<div><b>${esc(v)}</b><span>${k}</span></div>`).join("");
  panel.querySelector(".kv-picks").innerHTML=picked.length?picked.map(k=>`<li><span>${esc(slotName(k))}</span>${esc(optName(k,theirs[k]))}</li>`).join(""):"<li>Mina hasn't picked anything yet.</li>";
  panel.querySelector(".kv-feed").innerHTML=feed};
