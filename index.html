@@ -247,7 +247,7 @@ days.forEach(d=>io.observe(document.getElementById(d.id)));
 /* shared state */
 let loves={mina:0,keem:0};
 const lovesEl=document.getElementById("loves");
-const showLoves=()=>{if(!LIVE){lovesEl.hidden=true;return}lovesEl.hidden=false;lovesEl.textContent=`Mina has sent ${loves.mina} ${loves.mina===1?"love":"loves"}, and Keem has sent ${loves.keem}.`};
+const showLoves=()=>{if(!LIVE||ME!=="keem"){lovesEl.hidden=true;return}lovesEl.hidden=false;lovesEl.textContent=`Mina has sent ${loves.mina} ${loves.mina===1?"love":"loves"}, and Keem has sent ${loves.keem}.`};
 const applyPicks=()=>{document.querySelectorAll(".opts[data-key]").forEach(box=>{const key=box.dataset.key;
  box.querySelectorAll(".opt:not(.fixed)").forEach(o=>{const i=+o.dataset.i,mine=picks[key]===i;o.classList.toggle("picked",mine);o.setAttribute("aria-pressed",String(mine));
   let t=o.querySelector(".theirs");if(theirs[key]===i){if(!t){t=document.createElement("span");t.className="theirs";o.insertBefore(t,o.querySelector(".tag"))}t.textContent=NAME[OTHER]+"'s pick"}else if(t)t.remove()});
