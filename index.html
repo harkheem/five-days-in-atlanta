@@ -153,7 +153,7 @@ footer{background:#1c050c;color:#a98f7c;text-align:center;font-size:15px;padding
   <p class="kv-sub">Only shows when you open the link with ?me=keem at the end. Updates every 20 seconds.</p>
   <div class="kv-stats"></div>
   <div class="kv-cols">
-   <div><h3>Her picks</h3><ul class="kv-picks"></ul></div>
+   <div><h3>Mina's picks</h3><ul class="kv-picks"></ul></div>
    <div><h3>Latest from Mina</h3><ul class="kv-feed"></ul></div>
   </div>
 </section>
@@ -164,9 +164,9 @@ footer{background:#1c050c;color:#a98f7c;text-align:center;font-size:15px;padding
 const B="booked",A="book ahead",D="day-of";
 const days=[
  {id:"thu",day:"Thursday",short:"Thu",date:"December 17",title:"Hello, Atlanta",slots:[
-  ["3:35 PM","",[["She lands at ATL"]]],
+  ["3:35 PM","",[["Mina lands at ATL"]]],
   ["5:10 PM","",[["<i>Avengers: Doomsday</i> at Regal Atlantic Station",B]]],
-  ["Night","",[["Drinks at Rabbit Ears, seventeen floors up",D],["Game night at home",D],["Drinks at Siren in Brookhaven",D],["An early night after her flight",D]]]]},
+  ["Night","",[["Drinks at Rabbit Ears, seventeen floors up",D],["Game night at home",D],["Drinks at Siren in Brookhaven",D],["An early night after Mina's flight",D]]]]},
  {id:"fri",day:"Friday",short:"Fri",date:"December 18",title:"Lights & Late Nights",note:"Working from home",slots:[
   ["Lunch","",[["Lunch at home",D],["A quick lunch nearby",D]]],
   ["6:00 PM","",[["Garden Lights, Holiday Nights at the Atlanta Botanical Garden",A]]],
@@ -186,7 +186,7 @@ const days=[
  {id:"mon",day:"Monday",short:"Mon",date:"December 21",title:"Until Next Time",note:"Working from home",slots:[
   ["Lunch","",[["One last lunch together"]]],
   ["5:15 PM","",[["The drive to ATL"]]],
-  ["7:57 PM","",[["Her flight home"]]]]}
+  ["7:57 PM","",[["Mina's flight home"]]]]}
 ];
 const HEART='<svg class="h" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.5C23 11 19 15 12 21Z"/></svg>';
 const SEAL='<svg class="seal" viewBox="0 0 56 56" aria-hidden="true"><defs><radialGradient id="wx" cx="40%" cy="35%"><stop offset="0" stop-color="#b03a55"/><stop offset="1" stop-color="#5e1024"/></radialGradient></defs><path d="M28 2c4 0 5 3 8 4s6 0 8 3 1 5 3 8 4 5 4 9-3 5-4 8 0 6-3 8-5 1-8 3-4 4-8 4-5-3-8-4-6 0-8-3-1-5-3-8-4-5-4-9 3-5 4-8 0-6 3-8 5-1 8-3 4-4 8-4z" fill="url(#wx)"/><circle cx="28" cy="28" r="15" fill="none" stroke="#e7a4b2" stroke-width="1" opacity=".6"/><path d="M28 37c-5-4-8-6.5-8-10a4 4 0 0 1 8-1.5 4 4 0 0 1 8 1.5c0 3.5-3 6-8 10z" fill="#f2c7cf" opacity=".85"/></svg>';
@@ -262,9 +262,9 @@ const renderPanel=ev=>{if(ME!=="keem"){panel.hidden=true;return}panel.hidden=fal
  const first=visits.length?fmt(visits[visits.length-1].created_at):"Not yet";
  const last=m.length?fmt(m[0].created_at):"Not yet";
  const picked=Object.keys(theirs).sort();
- const feed=m.slice(0,12).map(e=>{const what=e.kind==="visit"?"opened the page":e.kind==="love"?"sent a little love":e.kind==="pick"?`picked ${optName(e.slot,e.choice)} (${slotName(e.slot)})`:`cleared her pick for ${slotName(e.slot)}`;return `<li><span>${esc(fmt(e.created_at))}</span>${esc(what)}</li>`}).join("")||"<li>Nothing yet. Send her the link.</li>";
+ const feed=m.slice(0,12).map(e=>{const what=e.kind==="visit"?"opened the page":e.kind==="love"?"sent a little love":e.kind==="pick"?`picked ${optName(e.slot,e.choice)} (${slotName(e.slot)})`:`cleared Mina's pick for ${slotName(e.slot)}`;return `<li><span>${esc(fmt(e.created_at))}</span>${esc(what)}</li>`}).join("")||"<li>Nothing yet. Send her the link.</li>";
  panel.querySelector(".kv-stats").innerHTML=[["Loves sent",loves.mina],["Visits",visits.length],["First opened",first],["Last active",last]].map(([k,v])=>`<div><b>${esc(v)}</b><span>${k}</span></div>`).join("");
- panel.querySelector(".kv-picks").innerHTML=picked.length?picked.map(k=>`<li><span>${esc(slotName(k))}</span>${esc(optName(k,theirs[k]))}</li>`).join(""):"<li>She hasn't picked anything yet.</li>";
+ panel.querySelector(".kv-picks").innerHTML=picked.length?picked.map(k=>`<li><span>${esc(slotName(k))}</span>${esc(optName(k,theirs[k]))}</li>`).join(""):"<li>Mina hasn't picked anything yet.</li>";
  panel.querySelector(".kv-feed").innerHTML=feed};
 const pull=async()=>{if(!LIVE)return;try{
  const [pr,er]=await Promise.all([api("picks?select=visitor,slot,choice"),api("events?select=visitor,kind,slot,choice,created_at&order=created_at.desc&limit=1000")]);
