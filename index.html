@@ -104,6 +104,7 @@ body{margin:0;background:var(--wine);color:var(--ink);font:18px/1.55 "Cormorant 
 .opt:focus-visible{outline:2px solid #b4566b;outline-offset:2px}
 .opt.fixed{cursor:default}
 .opt.fixed:hover{background:none}
+.opt.muted{opacity:.38;filter:grayscale(1)}
 .opt .h{width:18px;height:17px;flex:none;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .opt .h path{fill:none;stroke:#c98a99;stroke-width:1.6}
 .opt.picked{background:rgba(224,138,156,.16);box-shadow:0 0 0 1px rgba(180,86,107,.35) inset}
@@ -246,7 +247,7 @@ footer{background:#1c050c;color:#a98f7c;text-align:center;font-size:15px;padding
 
 <script>
 {
-const B="booked",A="book ahead",D="day-of";
+const B="booked",A="book ahead",D="day-of",X="not chosen";
 const days=[
  {id:"thu",day:"Thursday",short:"Thu",date:"December 17",title:"Hello, Atlanta",slots:[
   ["3:35 PM","",[["Mina lands at ATL"]]],
@@ -267,7 +268,7 @@ const days=[
  {id:"sun",day:"Sunday",short:"Sun",date:"December 20",title:"Scents & the Sea",slots:[
   ["Late morning","",[["Perfume making at INDIEHOUSE",A],["Sleep in and a slow breakfast",D]]],
   ["Afternoon","",[["Georgia Aquarium",A],["Cosm at Centennial Yards",A]]],
-  ["6:00 PM","",[["An Italian cooking class with Chef Chris at home",B]]]]},
+  ["6:00 PM","",[["Pizza-making class with a chef at home",X],["An Italian cooking class with Chef Chris at home",B],["A jazz dinner at Velvet Note",X]]]]},
  {id:"mon",day:"Monday",short:"Mon",date:"December 21",title:"Until Next Time",note:"Keem working from home",slots:[
   ["Daytime","",[["Spending time together at home"]]],
   ["5:15 PM","",[["The drive to ATL"]]],
@@ -356,10 +357,10 @@ document.getElementById("letters").innerHTML=days.map(d=>`
    ${d.note?`<div class="d-note">${d.note}</div>`:""}
   </div>
   <ol class="slots">${d.slots.map((s,si)=>{
-   const key=d.id+si,many=s[2].length>1;
+   const key=d.id+si,many=s[2].filter(o=>o[1]!==X).length>1;
    return `<li class="slot"><div class="when">${s[0]}</div><div class="pip"></div><div>
     ${s[1]?`<div class="label">${s[1]}</div>`:""}
-    <div class="opts${many&&picks[key]!=null?" has-pick":""}" data-key="${key}">${s[2].map((o,oi)=>`${oi?'<div class="or">or</div>':""}<button type="button" class="opt${many?"":" fixed"}${many&&picks[key]===oi?" picked":""}" data-i="${oi}" ${many?`aria-pressed="${picks[key]===oi}"`:'tabindex="-1"'}>${many?HEART:""}<span class="txt">${o[0]}</span>${o[1]?`<span class="tag ${tagCls[o[1]]}">${o[1]}</span>`:""}</button>${(MAPQ[o[0]]||PREVIEW[o[0]])?`<div class="links${many?"":" solo"}">${dirLink(o[0],false)}${prevLink(o[0])}</div>`:""}`).join("")}</div>
+    <div class="opts${many&&picks[key]!=null?" has-pick":""}" data-key="${key}">${s[2].map((o,oi)=>`${oi?'<div class="or">or</div>':""}<button type="button" class="opt${many?"":" fixed"}${o[1]===X?" muted":""}${many&&picks[key]===oi?" picked":""}" data-i="${oi}" ${many?`aria-pressed="${picks[key]===oi}"`:'tabindex="-1"'}>${many?HEART:""}<span class="txt">${o[0]}</span>${o[1]&&o[1]!==X?`<span class="tag ${tagCls[o[1]]}">${o[1]}</span>`:""}</button>${o[1]!==X&&(MAPQ[o[0]]||PREVIEW[o[0]])?`<div class="links${many?"":" solo"}">${dirLink(o[0],false)}${prevLink(o[0])}</div>`:""}`).join("")}</div>
    </div></li>`}).join("")}</ol>
  </article>`).join("");
 
