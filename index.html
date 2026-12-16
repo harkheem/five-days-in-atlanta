@@ -46,6 +46,12 @@ body{margin:0;background:var(--wine);color:var(--ink);font:18px/1.55 "Cormorant 
 .names{font-size:clamp(34px,5vw,54px);color:var(--gold);margin:18px 0 4px;animation:rise 1.6s .4s ease-out both}
 .count{display:inline-block;margin-top:14px;padding:6px 16px;border:1px solid rgba(212,176,122,.5);border-radius:30px;color:var(--gold);font-size:clamp(16px,2vw,19px);animation:rise 1.6s .85s ease-out both}
 .count:empty{display:none}
+.count.has-peek{padding:0;border-color:rgba(224,138,156,.7);box-shadow:0 0 0 0 rgba(224,138,156,.5);animation:rise 1.6s .85s ease-out both,peek 2.6s 2.5s ease-in-out infinite}
+.peek{display:block;padding:8px 18px;color:#fbeedd;text-decoration:none;font-style:italic}
+.peek span{color:var(--rose);display:inline-block;transition:transform .3s}
+.peek:hover span{transform:translateX(4px)}
+.peek:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:30px}
+@keyframes peek{0%,100%{box-shadow:0 0 0 0 rgba(224,138,156,.45)}50%{box-shadow:0 0 0 8px rgba(224,138,156,0)}}
 .dates{font-size:clamp(16px,2vw,20px);letter-spacing:.06em;color:var(--soft);animation:rise 1.6s .7s ease-out both}
 .vow{max-width:30em;margin:22px auto 0;font-style:italic;font-size:clamp(18px,2.1vw,21px);color:var(--soft);animation:rise 1.6s 1s ease-out both}
 .heart{display:inline-block;width:14px;height:13px;vertical-align:middle}
@@ -351,9 +357,11 @@ const save=(key,i)=>{
 
 document.getElementById("nav").innerHTML=days.map(d=>`<a href="#${d.id}" data-id="${d.id}"><b>${d.short}</b>${d.date.split(" ")[1]}</a>`).join("")+`<a href="#pack" data-id="pack"><b>Pack</b></a>`+(ME==="keem"?"":`<a href="#note" data-id="note"><b>Note</b></a>`);
 /* countdown */
-{const c=document.getElementById("count"),t=new Date();t.setHours(0,0,0,0);
- const st=new Date(2026,11,17),en=new Date(2026,11,21),dd=Math.round((st-t)/864e5);
- c.textContent=dd>1?`${dd} days until Atlanta`:dd===1?"Tomorrow!":dd===0?"Today's the day":t<=en?`Day ${1-dd} of 5`:"Until next time"}
+{const c=document.getElementById("count"),q=new URLSearchParams(location.search).get("today");
+ const t=q&&/^\d{4}-\d{2}-\d{2}$/.test(q)?new Date(q+"T00:00:00"):new Date();t.setHours(0,0,0,0);
+ const st=new Date(2026,11,17),en=new Date(2026,11,21),dd=Math.round((st-t)/864e5),left=Math.round((en-t)/864e5);
+ if(t>=en){c.innerHTML=`<a class="peek" href="next.html">A sneak peek at the next itinerary <span aria-hidden="true">&rarr;</span></a>`;c.classList.add("has-peek")}
+ else c.textContent=dd>1?`${dd} days until Atlanta`:dd===1?"Tomorrow!":dd===0?"Today's the day":left===1?"1 more day together":`${left} more days together`}
 
 document.getElementById("letters").innerHTML=days.map(d=>`
  <article class="letter" id="${d.id}">${SEAL}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To Be Continued</title>
+<meta name="description" content="Coming soon.">
+<meta property="og:title" content="To Be Continued">
+<meta property="og:description" content="Coming soon.">
+<meta name="theme-color" content="#2b0a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23e08a9c' d='M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.5C23 11 19 15 12 21Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wine:#2b0a14;--ink:#f3e3cc;--soft:#d8c3ad;--gold:#d4b07a;--rose:#e08a9c;--paper:#fbf3ea;--paper-ink:#3b1a22;--line:rgba(212,176,122,.45)}
+*{box-sizing:border-box}
+html{background:#1c050c}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse 120% 900px at 50% 0,#6a1a33 0%,#3a0d1c 45%,#1c050c 100%) no-repeat;color:var(--ink);font:18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:72px 22px 60px;text-align:center}
+.kicker{font-style:italic;color:var(--gold);font-size:20px;margin:0;animation:rise 1.4s ease-out both}
+h1{margin:6px 0 0;font-size:clamp(64px,15vw,120px);line-height:1;color:#fbeedd;text-shadow:0 0 40px rgba(224,138,156,.35);animation:rise 1.4s .2s ease-out both}
+.sub{font-size:clamp(20px,3vw,24px);color:var(--soft);font-style:italic;margin:16px auto 0;max-width:24em;animation:rise 1.4s .45s ease-out both}
+.count{display:inline-block;margin-top:24px;padding:6px 18px;border:1px solid rgba(212,176,122,.5);border-radius:30px;color:var(--gold);font-size:18px;animation:rise 1.4s .65s ease-out both}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:40px auto;width:min(300px,70%)}
+.rule i{flex:1;height:1px;background:var(--line)}
+.heart{width:14px;height:13px}
+.heart path{fill:var(--rose)}
+
+h2{font-weight:500;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 22px}
+.letters{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.env{position:relative;aspect-ratio:4/3;border:0;padding:0;cursor:pointer;border-radius:6px;background:linear-gradient(160deg,#fbf3ea,#efe1cf);box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden;font:inherit;color:var(--paper-ink);transition:transform .3s}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(160deg,#f3e6d4,#e6d4bd);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px rgba(59,26,34,.15))}
+.env .seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b8475e,#7a1c30 70%);box-shadow:0 2px 6px rgba(0,0,0,.3),inset 0 0 0 3px rgba(255,255,255,.08);display:grid;place-items:center;color:#f6d9c4;font-size:15px;font-weight:600;letter-spacing:.05em}
+.env .lbl{position:absolute;left:0;right:0;bottom:8px;font-style:italic;font-size:15px;opacity:.75}
+.env:hover{transform:translateY(-3px) rotate(-.6deg)}
+.env:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.env.shake{animation:shake .5s ease-in-out}
+@keyframes shake{0%,100%{transform:none}20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1.5deg)}}
+
+.known{margin:8px auto 0;max-width:22em;text-align:left;list-style:none;padding:0}
+.known li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(212,176,122,.22);font-size:20px}
+.known li b{font-family:"Great Vibes",cursive;font-weight:400;font-size:28px;color:var(--rose);min-width:28px}
+.known li s{color:var(--soft);opacity:.55}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:rgba(28,5,12,.92);border:1px solid rgba(224,138,156,.5);color:#fbeedd;padding:10px 22px;border-radius:30px;font-style:italic;font-size:19px;transition:opacity .3s,transform .3s;z-index:5;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.back{display:inline-block;margin-top:46px;color:var(--soft);text-decoration:none;font-style:italic;font-size:18px;border-bottom:1px solid rgba(216,195,173,.35)}
+.back:hover{color:var(--ink)}
+.sig{font-size:40px;color:var(--gold);margin-top:34px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <p class="kicker">Chapter two</p>
+  <h1 class="script">To Be Continued</h1>
+  <p class="sub">The next itinerary is already being written. This one is for Valentine's Day, and that's all I'm saying.</p>
+  <div class="count" id="count"></div>
+
+  <div class="rule"><i></i><svg class="heart" viewBox="0 0 24 22"><path d="M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.5C23 11 19 15 12 21Z"/></svg><i></i></div>
+
+  <h2>Sealed until then</h2>
+  <div class="letters">
+    <button class="env" type="button" aria-label="Sealed letter one"><span class="seal">I</span><span class="lbl">Day one</span></button>
+    <button class="env" type="button" aria-label="Sealed letter two"><span class="seal">II</span><span class="lbl">Day two</span></button>
+    <button class="env" type="button" aria-label="Sealed letter three"><span class="seal">III</span><span class="lbl">Day three</span></button>
+    <button class="env" type="button" aria-label="Sealed letter four"><span class="seal">IV</span><span class="lbl">Day four</span></button>
+  </div>
+
+  <div class="rule"><i></i><svg class="heart" viewBox="0 0 24 22"><path d="M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.5C23 11 19 15 12 21Z"/></svg><i></i></div>
+
+  <h2>What you know so far</h2>
+  <ul class="known">
+    <li><b>1</b><span>You</span></li>
+    <li><b>2</b><span>Me</span></li>
+    <li><b>3</b><span><s>Where we're going</s> Nice try</span></li>
+  </ul>
+
+  <div class="sig script">Keem</div>
+  <a class="back" href="./">Back to our five days</a>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* countdown to Feb 13, 2027 */
+{const c=document.getElementById("count"),q=new URLSearchParams(location.search).get("today");
+ const t=q&&/^\d{4}-\d{2}-\d{2}$/.test(q)?new Date(q+"T00:00:00"):new Date();t.setHours(0,0,0,0);
+ const d=Math.round((new Date(2027,1,13)-t)/864e5);
+ c.textContent=d>1?`${d} days to go`:d===1?"Tomorrow":"It's time"}
+
+/* sealed letters */
+{const lines=["Not yet","Nice try","Patience","You'll see","Sealed for a reason","Soon, I promise"];
+ const toast=document.getElementById("toast");let i=0,timer;
+ document.querySelectorAll(".env").forEach(b=>b.addEventListener("click",()=>{
+  b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+  toast.textContent=lines[i++%lines.length];toast.classList.add("on");
+  clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("on"),1600);
+ }))}
+
+/* drifting gold lights */
+{const cv=document.getElementById("sky"),x=cv.getContext("2d");let w,h,dots=[];
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function size(){const r=devicePixelRatio||1;w=innerWidth;h=innerHeight;cv.width=w*r;cv.height=h*r;x.setTransform(r,0,0,r,0,0)}
+ size();addEventListener("resize",size);
+ for(let k=0;k<60;k++)dots.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,s:Math.random()*.00025+.00008,p:Math.random()*6.28});
+ function draw(tm){x.clearRect(0,0,w,h);for(const d of dots){if(!still){d.y-=d.s;if(d.y<-.02)d.y=1.02}
+  const a=.35+.35*Math.sin(tm/900+d.p);x.beginPath();x.arc(d.x*w,d.y*h,d.r,0,6.28);x.fillStyle=`rgba(232,196,140,${a})`;x.fill()}
+  if(!still)requestAnimationFrame(draw)}
+ requestAnimationFrame(draw)}
+</script>
+</body>
+</html>
